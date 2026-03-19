@@ -1,0 +1,36 @@
+dn: o=cp
+objectclass: extensibleObject
+objectclass: top
+objectclass: domain
+dc: cp
+o: cp
+
+dn: ou=user,o=cp
+objectClass: top
+objectClass: organizationalUnit
+ou: user
+
+dn: ou=admin,o=cp
+objectClass: top
+objectClass: organizationalUnit
+ou: admin
+
+dn: cn=Sam,ou=admin,o=cp
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: person
+objectClass: organizationalPerson
+cn: Sam
+sn: Sam
+uid: Sam
+userPassword: $2a$10$0eKHh6lgR9aQRRHOaBse1.xCh0TTCrrktoWg2QwcNPXz6TXKJM6US
+
+dn: uid=Pat,ou=user,o=cp
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: person
+objectClass: organizationalPerson
+cn: Pat
+sn: Pat
+uid: Pat
+userPassword: $2a$10$ssOl2E9tjUBFEuUQfay5lew4vim3.YR8Bm/FMJ.1MI/GnT2ysPaZy

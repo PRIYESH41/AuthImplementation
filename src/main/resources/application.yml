@@ -3,9 +3,15 @@ server:
  server.servlet.context-path: /auth
 
 spring:
- application.name: SwiftCourier
+ application.name: AuthImplementation
 
-spring.security: 
- user.name: Sam
- user.password: "{noop}Sam@123"
+#LDAP Configuration
+spring.ldap.embedded:
+  port: 8389
+  ldif: classpath:database.ldif
+  base-dn: o=cp
+
+
+#logging.level.org.springframework.security: DEBUG
+
 
