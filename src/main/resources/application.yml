@@ -3,9 +3,9 @@ server:
  server.servlet.context-path: /auth
 
 spring:
- application.name: SwiftCourier
+ application.name: AuthImplementation
 
-spring.security: 
- user.name: Sam
- user.password: "{noop}Sam@123"
+#spring.security: 
+# user.name: Sam
+# user.password: "{noop}Sam@123"
 
