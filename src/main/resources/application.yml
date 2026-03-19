@@ -1,0 +1,11 @@
+server:
+ port: 8081
+ server.servlet.context-path: /auth
+
+spring:
+ application.name: SwiftCourier
+
+spring.security: 
+ user.name: Sam
+ user.password: "{noop}Sam@123"
+
