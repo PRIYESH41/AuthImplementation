@@ -3,9 +3,20 @@ server:
  server.servlet.context-path: /auth
 
 spring:
- application.name: SwiftCourier
+ application.name: AuthImplementation
 
-spring.security: 
- user.name: Sam
- user.password: "{noop}Sam@123"
+#Oauth Config
+ security:
+  oauth2:
+   client:
+    registration: 
+     google:
+      clientId: 538615001289-***************************apps.googleusercontent.com
+      clientSecret: GOCSPX-*******************_4tPFaiT1ox
+      scope: https://www.googleapis.com/auth/contacts, https://www.google.com/m8/feeds/, https://www.googleapis.com/auth/userinfo.profile, https://www.googleapis.com/auth/userinfo.email, https://www.googleapis.com/auth/contacts.readonly, https://www.googleapis.com/auth/user.emails.read
+    provider:
+     google:
+      token-uri: https://oauth2.googleapis.com/token
+      authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+      user-info-uri: https://openidconnect.googleapis.com/v1/userinfo
 
