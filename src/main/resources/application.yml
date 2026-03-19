@@ -3,9 +3,16 @@ server:
  server.servlet.context-path: /auth
 
 spring:
- application.name: SwiftCourier
+ application.name: AuthImplementation
 
-spring.security: 
- user.name: Sam
- user.password: "{noop}Sam@123"
+#Database Config
+ datasource:
+    username: root
+    password: root
+    url: jdbc:mysql://localhost:3306/auth_db
+    driver-class-name: com.mysql.cj.jdbc.Driver
+ jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
 
+#spring.sql.init.mode: always #Only first Time  
