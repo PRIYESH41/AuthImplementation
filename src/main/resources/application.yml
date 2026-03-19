@@ -6,12 +6,20 @@ spring:
  application.name: AuthImplementation
 
 #LDAP Configuration
-spring.ldap.embedded:
-  port: 8389
-  ldif: classpath:database.ldif
-  base-dn: o=cp
+#spring.ldap.embedded:
+#  port: 8389
+#  ldif: classpath:database.ldif
+#  base-dn: o=cp
+
+#Using forumsys 
+ldap.user.dn.pattern: uid={0}
+ldap.urls: ldap://ldap.forumsys.com:389/
+ldap.base.dn: dc=example,dc=com
+ldap.username: cn=read-only-admin,dc=example,dc=com
+ldap.password: password
 
 
-#logging.level.org.springframework.security: DEBUG
+
+logging.level.org.springframework.security: DEBUG
 
 

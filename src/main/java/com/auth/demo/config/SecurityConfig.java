@@ -1,6 +1,7 @@
 package com.auth.demo.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -15,16 +16,25 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 	
+	@Value("${ldap.user.dn.pattern}")
+	private String ldapUserDnPattern;
+	
+	@Value("${ldap.urls}")
+	private String ldapUrls;
+	
+	@Value("${ldap.base.dn}")
+	private String ldapBaseDn;
+	
+	@Value("${ldap.username}")
+	private String ldapUsername;
+	
+	@Value("${ldap.password}")
+	private String ldapPassword;
 
-	@Bean
-	public PasswordEncoder getEncoder() {
-		return new BCryptPasswordEncoder();
-	}
-
-	@Autowired
-	public void configure(AuthenticationManagerBuilder auth) throws Exception {
-		auth.ldapAuthentication().userDnPatterns("uid={0},ou=user").contextSource().url("ldap://localhost:8389/o=cp")
-				.and().passwordCompare().passwordEncoder(new BCryptPasswordEncoder()).passwordAttribute("userPassword");
+	
+	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+		auth.ldapAuthentication().userDnPatterns(ldapUserDnPattern).contextSource().url(ldapUrls + ldapBaseDn)
+				.managerDn(ldapUsername).managerPassword(ldapPassword);
 	}
 
 	@Bean
